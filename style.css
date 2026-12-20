@@ -100,3 +100,44 @@ footer{margin-top:0}
 @media (hover: none) {
   .skill-card:hover, .project-card:hover, .button:hover { transform: none; box-shadow: none; }
 }
+
+/* Fix profile photo size */
+.profile-avatar {
+    width: 112px;
+    height: 112px;
+    overflow: hidden;
+    border-radius: 34px;
+    position: relative;
+}
+
+.profile-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+    display: block;
+    z-index: 1;
+}
+
+.profile-avatar::before {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.avatar-spark {
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Mobile profile photo */
+@media (max-width: 650px) {
+    .profile-avatar {
+        width: 94px;
+        height: 94px;
+    }
+}
