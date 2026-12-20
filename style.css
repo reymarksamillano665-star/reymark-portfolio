@@ -141,3 +141,28 @@ footer{margin-top:0}
         height: 94px;
     }
 }
+/* ===== Fix oversized footer profile logo ===== */
+
+footer .brand-mark {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+    overflow: hidden !important;
+    border-radius: 10px !important;
+    display: grid !important;
+    place-items: center !important;
+    position: relative !important;
+}
+
+footer .brand-mark img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: inherit !important;
+}
