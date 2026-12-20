@@ -27,7 +27,8 @@ function showRoom(roomId, updateHistory = true) {
   menuToggle.textContent = "☰";
 
   // Each section behaves like its own page/room.
-  window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const useInstantScroll = window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches;
+  window.scrollTo({ top: 0, behavior: useInstantScroll ? "auto" : "smooth" });
 
   if (updateHistory && window.location.hash !== `#${target.id}`) {
     history.pushState({ room: target.id }, "", `#${target.id}`);
@@ -99,7 +100,15 @@ function updateProgress() {
   const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
   if (progress) progress.style.width = `${amount}%`;
 }
-window.addEventListener("scroll", updateProgress, { passive: true });
+let progressFramePending = false;
+window.addEventListener("scroll", () => {
+  if (progressFramePending) return;
+  progressFramePending = true;
+  requestAnimationFrame(() => {
+    updateProgress();
+    progressFramePending = false;
+  });
+}, { passive: true });
 updateProgress();
 
 // Soft pointer glow on devices with a precise pointer.

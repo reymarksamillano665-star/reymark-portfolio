@@ -82,43 +82,21 @@ footer{margin-top:0}
  .site-header nav .nav-link.active:after{bottom:-5px}
 }
 @media(prefers-reduced-motion:reduce){.room{animation:none}}
-/* PROFILE PHOTO IN NAVIGATION */
-.brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
-    overflow: hidden;
-    display: block;
-    border: 1px solid #ffffff55;
-    box-shadow: 0 4px 14px #0005;
-    flex-shrink: 0;
-}
 
-.brand-mark img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    display: block;
-}
 
-/* MAIN HOME PROFILE PHOTO */
-.profile-avatar {
-    width: 142px;
-    height: 142px;
-    border-radius: 38px;
-    margin: 24px auto 15px;
-    position: relative;
-    overflow: hidden;
-    border: 3px solid #ffffffaa;
-    box-shadow: 0 12px 35px #b77bff44;
-    transform: rotate(-5deg);
+/* ===== Mobile performance optimization =====
+   Keep the visual design while reducing effects that can stutter on phones. */
+@media (max-width: 768px) {
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #101027; }
+  .background-glow { display: none; }
+  .cursor-glow { display: none; }
+  .floating-tag, .life-widget { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .profile-card, .profile-orbit, .mini-bubble, .ai-orb, .typing-caret { animation: none !important; }
+  .profile-card, .profile-avatar, .mini-bubble, .ai-orb, .visual-window { box-shadow: none; }
+  .skill-card, .project-card, .about-note, .contact-panel, .button { transition: none; }
+  .skill-card:hover, .project-card:hover, .button:hover { transform: none; box-shadow: none; }
+  .room { animation: none; }
 }
-
-.profile-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    display: block;
+@media (hover: none) {
+  .skill-card:hover, .project-card:hover, .button:hover { transform: none; box-shadow: none; }
 }
